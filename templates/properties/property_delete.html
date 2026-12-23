@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Property | Real Estate{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-card delete-card">
+        <span class="eyebrow">Confirm deletion</span>
+        <h1>Delete "{{ property.title }}"?</h1>
+        <p class="auth-subtitle">This property will be permanently removed.</p>
+        <form method="post" class="form-actions">
+            {% csrf_token %}
+            <button type="submit" class="button button-delete">Confirm Delete</button>
+            <a class="button button-cancel" href="{% url 'property_detail' property.pk %}">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

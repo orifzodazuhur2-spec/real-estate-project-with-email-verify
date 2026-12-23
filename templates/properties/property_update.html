@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Property | Real Estate{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <div class="form-card">
+        <span class="eyebrow">Edit listing</span>
+        <h1>Update property</h1>
+        {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
+        <form method="post" enctype="multipart/form-data" class="property-form">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="title">Title</label>
+                <input id="title" type="text" name="title" value="{{ title|default:property.title }}" required>
+            </div>
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="5" required>{{ description|default:property.description }}</textarea>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="price">Price</label>
+                    <input id="price" type="number" name="price" min="0" step="0.01" value="{{ price|default:property.price }}" required>
+                </div>
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <input id="city" type="text" name="city" value="{{ city|default:property.city }}" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="address">Address</label>
+                <input id="address" type="text" name="address" value="{{ address|default:property.address }}" required>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="rooms">Rooms</label>
+                    <input id="rooms" type="number" name="rooms" min="0" value="{{ rooms|default:property.rooms }}" required>
+                </div>
+                <div class="form-group">
+                    <label for="area">Area (sq m)</label>
+                    <input id="area" type="number" name="area" min="1" value="{{ area|default:property.area }}" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="image">Property image</label>
+                {% if property.image %}
+                    <p class="current-image">Current image: {{ property.image.name }}</p>
+                {% endif %}
+                <input id="image" type="file" name="image" accept="image/*">
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="button button-update">Save Changes</button>
+                <a class="button button-cancel" href="{% url 'property_detail' property.pk %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

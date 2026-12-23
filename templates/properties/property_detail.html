@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ property.title }} | Real Estate{% endblock %}
+
+{% block content %}
+<div class="detail-layout">
+    <div class="detail-image-wrap">
+        {% if property.image %}
+            <img class="detail-image" src="{{ property.image.url }}" alt="{{ property.title }}">
+        {% endif %}
+    </div>
+    <div class="detail-info">
+        <span class="eyebrow">Property details</span>
+        <h1>{{ property.title }}</h1>
+        <p class="detail-price">${{ property.price }}</p>
+        <dl class="property-facts">
+            <div><dt>City</dt><dd>{{ property.city }}</dd></div>
+            <div><dt>Address</dt><dd>{{ property.address }}</dd></div>
+            <div><dt>Rooms</dt><dd>{{ property.rooms }}</dd></div>
+            <div><dt>Area</dt><dd>{{ property.area }} sq m</dd></div>
+        </dl>
+        <div class="detail-description">
+            <h2>Description</h2>
+            <p>{{ property.description }}</p>
+        </div>
+        {% if property.user == user %}
+            <div class="detail-actions">
+                <a class="button button-update" href="{% url 'property_update' property.pk %}">Update</a>
+                <a class="button button-delete" href="{% url 'property_delete' property.pk %}">Delete</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
