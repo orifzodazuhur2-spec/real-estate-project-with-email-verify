@@ -1,5 +1,5 @@
+from django.conf import settings
 from django.db import models
-from django.contrib.auth.models import User
 
 
 class Property(models.Model):
@@ -12,7 +12,7 @@ class Property(models.Model):
     area = models.IntegerField()
     image = models.ImageField(upload_to='properties/')
     created_at = models.DateTimeField(auto_now_add=True)
-    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='properties')
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='properties')
 
     def __str__(self):
         return self.title

@@ -81,13 +81,6 @@ def resend_code(request, pk):
         send_code(user)
     return redirect('verify', pk)
 
-
-
-
-
-
-
-
 def login_view(request):
     if request.method == 'POST':
         username = request.POST.get('username', '').strip()
